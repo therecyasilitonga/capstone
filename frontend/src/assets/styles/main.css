@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/*
+ * Token desain. Palet diambil langsung dari logo Dishub:
+ * indigo #301D6E dan emas #FFC412. Warna status dibuat terpisah dari warna
+ * merek agar kuning/ungu tidak ambigu dengan arti status.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f5f3fb;
+  --color-brand-100: #ebe7f7;
+  --color-brand-200: #d6cff0;
+  --color-brand-300: #b7abe3;
+  --color-brand-400: #9080cf;
+  --color-brand-500: #6f5bb8;
+  --color-brand-600: #55419c;
+  --color-brand-700: #41307f;
+  --color-brand-800: #301d6e;
+  --color-brand-900: #231555;
+  --color-brand-950: #170d3a;
+
+  --color-gold-50: #fff9e0;
+  --color-gold-100: #fff0b3;
+  --color-gold-200: #ffe480;
+  --color-gold-300: #ffd84d;
+  --color-gold-400: #ffcc26;
+  --color-gold-500: #ffc412;
+  --color-gold-600: #d9a200;
+  --color-gold-700: #a87c00;
+  --color-gold-800: #7a5a00;
+
+  --color-canvas: #f6f5fa;
+  --color-line: #e6e3f0;
+  --color-ink: #1c1638;
+  --color-ink-600: #4a4566;
+  --color-ink-500: #6a6584;
+  --color-ink-400: #8f8aa8;
+
+  --shadow-card: 0 1px 2px rgb(28 22 56 / 0.05), 0 0 0 1px rgb(28 22 56 / 0.015);
+  --shadow-pop: 0 16px 40px -12px rgb(28 22 56 / 0.35);
+  --shadow-drawer: -24px 0 48px -24px rgb(28 22 56 / 0.35);
+
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-brand-950);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* scrollbar tipis agar tabel dan panel tidak terasa berat */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-200) transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-card shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[10px] text-sm font-semibold
+      transition-colors select-none whitespace-nowrap disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply bg-brand-800 text-white hover:bg-brand-700 active:bg-brand-900;
+  }
+  .btn-gold {
+    @apply bg-gold-500 text-brand-950 hover:bg-gold-400 active:bg-gold-600;
+  }
+  .btn-outline {
+    @apply bg-white text-brand-800 border border-line hover:bg-brand-50 hover:border-brand-200;
+  }
+  .btn-ghost {
+    @apply text-ink-600 hover:bg-brand-50 hover:text-brand-800;
+  }
+  .btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800;
+  }
+  .btn-danger-outline {
+    @apply bg-white text-rose-700 border border-rose-200 hover:bg-rose-50;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-xs rounded-lg;
+  }
+  .btn-lg {
+    @apply h-12 px-6 text-base rounded-xl;
+  }
+
+  .input {
+    @apply w-full h-10 rounded-[10px] border border-line bg-white px-3 text-sm text-ink
+      placeholder:text-ink-400 transition focus:outline-none focus:border-brand-500
+      focus:ring-4 focus:ring-brand-100 disabled:bg-canvas disabled:text-ink-500;
+  }
+  textarea.input {
+    @apply h-auto py-2.5 leading-relaxed resize-y;
+  }
+  select.input {
+    @apply pr-8;
+  }
+  .input-error {
+    @apply border-rose-400 focus:border-rose-500 focus:ring-rose-100;
+  }
+  .label {
+    @apply block text-sm font-semibold text-ink mb-1.5;
+  }
+  .field-error {
+    @apply text-xs text-rose-600 mt-1.5;
+  }
+  .field-hint {
+    @apply text-xs text-ink-500 mt-1.5;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-brand-100/70;
+  }
+
+  .tabel {
+    @apply w-full text-sm text-left;
+  }
+  .tabel thead th {
+    @apply px-4 py-3 text-xs font-semibold text-ink-500 bg-canvas/70 border-b border-line whitespace-nowrap;
+  }
+  .tabel tbody td {
+    @apply px-4 py-3 border-b border-line/70 align-middle;
+  }
+  .tabel tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .tabel tbody tr.baris-klik {
+    @apply cursor-pointer transition-colors hover:bg-brand-50/60;
+  }
+}
+
+/* penanda lokasi pada peta Leaflet (ikon bawaan Leaflet tidak dipakai) */
+.pin-wrap {
+  background: transparent;
+  border: 0;
+  filter: drop-shadow(0 3px 3px rgb(28 22 56 / 0.35));
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9e7f1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
